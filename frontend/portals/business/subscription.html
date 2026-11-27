@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subscription &amp; Plans — SecondServe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+  <style>
+    .subscription-intro { margin-bottom: 24px; }
+    .subscription-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(120deg, #1e1118, #472238);
+    }
+    .subscription-banner h2 { margin: 6px 0; color: #fff; font-size: 1.25rem; }
+    .subscription-banner p { margin: 0; color: #fce7f3; font-size: 0.88rem; }
+    .subscription-banner .badge { background: rgba(255,255,255,.14); color: #fff; }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 18px;
+      margin: 18px 0 24px;
+      align-items: stretch;
+    }
+    .plan-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 24px;
+      background: #fff;
+      border: 1px solid var(--color-border);
+      border-radius: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .plan-card.is-featured { border: 2px solid #e0527b; }
+    .plan-card h2 { margin: 8px 0 0; font-size: 1.28rem; }
+    .plan-eyebrow { color: var(--color-text-muted); font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .plan-card.is-featured .plan-eyebrow { color: #be315c; }
+    .plan-price { margin: 14px 0 4px; color: var(--color-navy); font-size: 2rem; font-weight: 800; letter-spacing: -.04em; }
+    .plan-price span { color: var(--color-text-muted); font-size: .85rem; font-weight: 500; letter-spacing: 0; }
+    .plan-description { min-height: 42px; margin: 2px 0 14px; color: var(--color-text-secondary); font-size: .84rem; }
+    .plan-features { display: grid; gap: 10px; padding: 0; margin: 8px 0 22px; list-style: none; color: var(--color-text-secondary); font-size: .87rem; }
+    .plan-features li::before { content: "✓"; margin-right: 9px; color: #059669; font-weight: 800; }
+    .plan-card .btn { width: 100%; margin-top: auto; }
+    .plan-card .btn[disabled] { cursor: default; opacity: .8; transform: none; }
+    .billing-note { margin: 0; color: var(--color-text-muted); font-size: .78rem; line-height: 1.55; }
+    .payment-settings { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: end; }
+    .payment-settings .form-group { margin: 0; }
+    .payment-note { margin: 12px 0 0; color: var(--color-text-secondary); font-size: .82rem; line-height: 1.55; }
+    .payment-notice { padding: 12px 14px; margin: 14px 0; border-radius: 10px; background: #fff7ed; color: #9a3412; font-size: .84rem; line-height: 1.5; }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, .62);
+    }
+    .modal-backdrop.is-open { display: flex; }
+    .payment-modal {
+      width: min(100%, 480px);
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 24px 60px rgba(0,0,0,.24);
+    }
+    .payment-modal h2 { margin: 10px 0 6px; }
+    .payment-modal p { color: var(--color-text-secondary); font-size: .88rem; line-height: 1.55; }
+    .payment-summary { display: grid; gap: 10px; padding: 16px; margin: 16px 0; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-canvas); }
+    .payment-summary-row { display: flex; justify-content: space-between; gap: 16px; font-size: .9rem; }
+    .payment-total { padding-top: 10px; border-top: 1px dashed var(--color-border); font-size: 1rem; }
+    .upi-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+    .modal-actions .btn { min-width: 112px; }
+    .modal-actions .btn[disabled] { cursor: not-allowed; opacity: .55; transform: none; }
+    .empty-upi { padding: 12px 14px; border-radius: 10px; background: #fff7ed; color: #9a3412 !important; }
+    @media (max-width: 600px) {
+      .main-workspace { margin-left: 0; padding: 22px 16px; }
+      .sidebar { position: static; width: 100%; min-height: auto; }
+      .app-shell { display: block; }
+      .payment-settings { grid-template-columns: 1fr; }
+      .payment-settings .btn { width: 100%; }
+      .modal-actions { flex-direction: column-reverse; }
+      .modal-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body data-page="business-subscription">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../../index.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">↻</span>
+          <span>SecondServe</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Business navigation">
+          <span class="sidebar-label">Business Operations</span>
+          <a href="dashboard.html" class="nav-item">Overview &amp; Analytics</a>
+          <a href="schedule.html" class="nav-item">Slots &amp; Recovery Trigger</a>
+          <a href="services.html" class="nav-item">Service Catalog</a>
+          <a href="waitlist.html" class="nav-item">Waiting List &amp; Offers</a>
+          <a href="notifications.html" class="nav-item">Patient Notifications</a>
+          <a href="revenue.html" class="nav-item">Revenue &amp; Reports</a>
+          <a href="automation.html" class="nav-item">Recovery Rules Studio</a>
+          <a href="subscription.html" class="nav-item is-active" aria-current="page">Subscription &amp; Plans</a>
+          <a href="profile.html" class="nav-item">Business Profile</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="sidebarAvatar" aria-hidden="true">SS</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Business owner</strong>
+            <span id="sidebarBizName">Clinic / Studio</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-workspace">
+      <div class="page-header subscription-intro">
+        <div>
+          <h1>Subscription &amp; Plans</h1>
+          <p>Compare monthly plans, see the amount due, and pay securely using your UPI app.</p>
+        </div>
+        <span id="currentPlanPill" class="badge badge-neutral">STARTER PLAN</span>
+      </div>
+
+      <section class="subscription-banner" aria-live="polite">
+        <div>
+          <span class="badge">YOUR CURRENT PLAN</span>
+          <h2 id="bannerPlanTitle">Starter — Free</h2>
+          <p id="bannerPlanDesc">Essential slot recovery features at no monthly cost.</p>
+        </div>
+        <div>
+          <div class="plan-eyebrow" style="color:#fda4af;">MONTHLY SUBSCRIPTION</div>
+          <h2 id="bannerPlanPrice">₹0 / month</h2>
+          <p id="paymentStatusText">No payment required</p>
+        </div>
+      </section>
+
+      <div class="page-header">
+        <div>
+          <h2>Choose a plan</h2>
+          <p>Prices are shown in Indian rupees and charged monthly.</p>
+        </div>
+      </div>
+      <section class="plans-grid" aria-label="Available subscription plans">
+        <article class="plan-card" data-plan-card="STARTER">
+          <div class="plan-eyebrow">For solo practices</div>
+          <h2>Starter</h2>
+          <div class="plan-price">₹0 <span>/ month</span></div>
+          <p class="plan-description">Get started with the essential recovery tools.</p>
+          <ul class="plan-features">
+            <li>Up to 3 active services</li>
+            <li>10 recovered appointments per month</li>
+            <li>Smart waitlist matching</li>
+            <li>Basic slot utilization insights</li>
+          </ul>
+          <button type="button" class="btn btn-outline" data-select-plan="STARTER">Choose Starter</button>
+        </article>
+
+        <article class="plan-card is-featured" data-plan-card="PRO">
+          <div class="plan-eyebrow">Most popular · Growing practices</div>
+          <h2>Growth Pro</h2>
+          <div class="plan-price">₹1,499 <span>/ month</span></div>
+          <p class="plan-description">More capacity and insights for a growing business.</p>
+          <ul class="plan-features">
+            <li>Unlimited services and slot recoveries</li>
+            <li>Revenue and recovery reports</li>
+            <li>CSV and audit report exports</li>
+            <li>Priority placement in Explore</li>
+          </ul>
+          <button type="button" class="btn btn-primary" data-select-plan="PRO">Upgrade to Growth Pro</button>
+        </article>
+
+        <article class="plan-card" data-plan-card="ENTERPRISE">
+          <div class="plan-eyebrow">For multi-doctor clinics</div>
+          <h2>Clinic Enterprise</h2>
+          <div class="plan-price">₹3,999 <span>/ month</span></div>
+          <p class="plan-description">Advanced controls for larger teams and clinics.</p>
+          <ul class="plan-features">
+            <li>Everything in Growth Pro</li>
+            <li>Custom priority offer timers</li>
+            <li>Automated last-minute discount rules</li>
+            <li>VIP patient priority routing</li>
+          </ul>
+          <button type="button" class="btn btn-outline" data-select-plan="ENTERPRISE">Upgrade to Enterprise</button>
+        </article>
+      </section>
+
+      <section class="panel-card" aria-labelledby="upiSettingsTitle">
+        <div class="panel-header">
+          <div>
+            <h2 id="upiSettingsTitle">UPI payment details</h2>
+            <p class="billing-note">Set the official SecondServe receiving UPI ID used to create payment requests.</p>
+          </div>
+          <span id="upiConfigBadge" class="badge badge-neutral">UPI NOT SET</span>
+        </div>
+        <div class="payment-settings">
+          <div class="form-group">
+            <label for="platformUpiId">SecondServe UPI ID</label>
+            <input id="platformUpiId" class="form-control" type="text" inputmode="email" autocomplete="off" placeholder="example@bank" aria-describedby="upiHelp" />
+          </div>
+          <button id="saveUpiBtn" type="button" class="btn btn-outline">Save UPI ID</button>
+        </div>
+        <p id="upiHelp" class="payment-note">This demo saves the ID in this browser only. Enter an official, verified SecondServe UPI ID. Never pay an ID you cannot verify.</p>
+        <p id="upiConfigMessage" class="payment-note" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="panel-card" style="margin-top:20px;">
+        <div class="panel-header"><h2>Billing information</h2></div>
+        <p class="billing-note">UPI payments are handed off to your installed payment app. Plan activation happens after you confirm that you paid. This demo cannot verify a bank transaction or process automatic monthly renewals; keep your UPI receipt for your records.</p>
+        <div id="lastPaymentDetails" class="payment-note" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="planModal" class="modal-backdrop" aria-hidden="true">
+    <section class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <span class="badge badge-neutral">MONTHLY PLAN</span>
+      <h2 id="modalTitle">Review your subscription</h2>
+      <p id="modalDescription">Review the plan amount before continuing to your UPI payment app.</p>
+      <div class="payment-summary">
+        <div class="payment-summary-row"><span>Selected plan</span><strong id="modalPlanName">Growth Pro</strong></div>
+        <div class="payment-summary-row"><span>Billing cycle</span><span>Monthly</span></div>
+        <div class="payment-summary-row payment-total"><strong>Amount due</strong><strong id="modalAmount">₹1,499</strong></div>
+        <div class="payment-summary-row"><span>Pay to</span><strong id="modalUpiId">Not configured</strong></div>
+      </div>
+      <p id="modalPaymentNotice" class="payment-notice">After paying, return here and confirm only once your UPI app shows the payment as successful.</p>
+      <p id="missingUpiMessage" class="empty-upi" hidden>UPI payments are not configured yet. Add the official SecondServe UPI ID on this page before continuing.</p>
+      <div class="upi-actions">
+        <a id="upiPayLink" class="btn btn-primary" href="#" aria-disabled="true">Pay with UPI</a>
+        <button id="copyUpiBtn" type="button" class="btn btn-outline">Copy UPI ID</button>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelPlanBtn" type="button" class="btn btn-outline">Cancel</button>
+        <button id="confirmPaymentBtn" type="button" class="btn btn-primary" disabled>I have paid</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/subscription.js"></script>
+</body>
+</html>

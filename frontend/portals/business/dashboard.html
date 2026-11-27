@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Command Center — SecondServe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+</head>
+<body data-page="business-dashboard">
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar">
+      <div>
+        <a href="../../index.html" class="brand-logo">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+          </span>
+          <span>SecondServe</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <span class="sidebar-label">Business Operations</span>
+          <a href="dashboard.html" class="nav-item is-active">Overview &amp; Analytics</a>
+          <a href="schedule.html" class="nav-item">Slots &amp; Recovery Trigger</a>
+          <a href="services.html" class="nav-item">Service Catalog</a>
+          <a href="waitlist.html" class="nav-item">Waiting List &amp; Offers</a>
+          <a href="notifications.html" class="nav-item">Patient Notifications</a>
+          <a href="revenue.html" class="nav-item">Revenue &amp; Reports</a>
+          <a href="automation.html" class="nav-item">Recovery Rules Studio</a>
+          <a href="subscription.html" class="nav-item">Subscription &amp; Plans</a>
+          <a href="profile.html" class="nav-item">Business Profile</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="sidebarAvatar">DR</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Dr. Arvind Rao</strong>
+            <span id="sidebarBizName">Dr. Rao Dental Studio</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <div class="page-header">
+        <div>
+          <h1 id="welcomeBizTitle">Welcome back</h1>
+          <p>Real-time cancellation recovery telemetry and appointment slot utilization.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <a href="subscription.html" id="dashboardPlanBadge" class="badge" style="text-decoration:none;background:#fef2f2;color:#be123c;border:1px solid #fecdd3;padding:6px 12px;border-radius:999px;font-weight:700;font-size:0.75rem;">
+            PLAN: STARTER (FREE)
+          </a>
+          <span id="verifyBadge"></span>
+          <a href="schedule.html" class="btn btn-primary btn-sm">+ Manage Slots</a>
+        </div>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">TOTAL SCHEDULED SLOTS</div>
+          <div class="kpi-value" id="kpiTotalSlots">0</div>
+          <div class="kpi-sub">Active &amp; historical slots</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">CANCELLED APPOINTMENTS</div>
+          <div class="kpi-value" id="kpiCancelledSlots">0</div>
+          <div class="kpi-sub">Routed to matching engine</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">RECOVERED SLOTS</div>
+          <div class="kpi-value" id="kpiRecoveredSlots">0</div>
+          <div class="kpi-sub">Refilled via waitlist offers</div>
+        </div>
+
+        <div class="kpi-card kpi-card-highlight">
+          <div class="kpi-label">SLOT RECOVERY RATE</div>
+          <div class="kpi-value" id="kpiRecoveryRate">0%</div>
+          <div class="kpi-sub">Cancelled slots rebooked</div>
+        </div>
+      </section>
+
+      <!-- Live SaaS ROI & Chair Utilization Strip -->
+      <section class="panel-card" style="background:#1e1118;color:#fff;margin-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;">
+        <div>
+          <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.06em;color:#fda4af;">
+            SAAS VALUE TELEMETRY • LIVE ROI TRACKER
+          </div>
+          <h3 id="dashRoiHeadline" style="margin:4px 0;color:#fff;font-size:1.15rem;">
+            ₹14,220 Revenue Rescued • 225 Chair-Minutes Saved
+          </h3>
+          <p id="dashRoiSub" style="margin:0;font-size:0.85rem;opacity:0.82;">
+            Active Plan: STARTER • Dispatch: Sequential Cascade • Rescue Discount: 0%
+          </p>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <a href="revenue.html" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.3);">View Financial Ledger</a>
+          <a href="automation.html" class="btn btn-primary btn-sm">Configure Rules</a>
+        </div>
+      </section>
+
+      <section class="panel-card operations-panel" aria-labelledby="operationsHeading">
+        <div class="panel-header">
+          <div>
+            <h2 id="operationsHeading">Operations command center</h2>
+            <p class="operations-description">Time-sensitive recovery tasks and upcoming availability</p>
+          </div>
+          <span class="badge badge-lime" id="operationsQueueCount">0 ACTIONS</span>
+        </div>
+        <div class="operations-summary" id="operationsSummary"></div>
+        <div class="operations-queue" id="operationsQueue" aria-live="polite"></div>
+      </section>
+
+      <!-- Recent Activity Table -->
+      <section class="panel-card">
+        <div class="panel-header">
+          <h2>Recent Slot &amp; Recovery Activity</h2>
+          <a href="schedule.html" class="btn btn-outline btn-sm">Open Full Schedule</a>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date &amp; Time</th>
+                <th>Service</th>
+                <th>Assigned Customer</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="recentActivityBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/business-dashboard.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    (function () {
+      const plan = localStorage.getItem('secondserve_business_plan') || 'STARTER';
+      const rules = JSON.parse(localStorage.getItem('secondserve_automation_rules') || '{}');
+      const liveReceipts = JSON.parse(localStorage.getItem('secondserve_recovered_receipts') || '[]');
+
+      const badge = document.getElementById('dashboardPlanBadge');
+      if (badge) {
+        badge.textContent = plan === 'STARTER' ? 'PLAN: STARTER (FREE)' : `PLAN: ${plan} ★`;
+      }
+
+      const baseRescued = 14220;
+      const extraRescued = liveReceipts.reduce((sum, r) => sum + (Number(r.base) || 0), 0);
+      const totalRescued = baseRescued + extraRescued;
+      const totalMins = (5 + liveReceipts.length) * 45;
+
+      const headline = document.getElementById('dashRoiHeadline');
+      if (headline) {
+        headline.textContent = `₹${totalRescued.toLocaleString('en-IN')} Revenue Rescued • ${totalMins} Chair-Minutes Saved`;
+      }
+
+      const sub = document.getElementById('dashRoiSub');
+      if (sub) {
+        const mode = rules.dispatchMode === 'FLASH_BLAST' ? 'Flash-Blast (Top 3)' : 'Sequential Cascade';
+        const disc = rules.discount || 0;
+        sub.textContent = `Active Plan: ${plan} • Dispatch: ${mode} • Rescue Discount: ${disc}%`;
+      }
+    })();
+  </script>
+</body>
+</html>

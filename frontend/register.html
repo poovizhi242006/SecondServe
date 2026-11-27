@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SecondServe</title>
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <aside class="auth-visual-pane">
+      <a href="index.html" class="brand-logo">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/>
+          </svg>
+        </span>
+      </a>
+
+      <div class="auth-hero-copy">
+        <span class="badge badge-lime">INSTANT ONBOARDING</span>
+        <h1>Automate your waitlist or claim VIP slots in seconds.</h1>
+        <p>
+          Choose whether you are registering a clinic/studio to recover cancellations or joining as a client to unlock last-minute openings.
+        </p>
+      </div>
+
+      <div class="auth-metric-card">
+        <div style="font-family:var(--font-mono); font-size:11px; color:#FF9EB8; margin-bottom:6px;">ZERO SETUP FRICTION</div>
+        <div style="font-size:0.88rem; color:#FFF5F8;">
+          Start recovering empty appointment windows immediately with built-in priority scoring.
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-form-pane">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Create your account</h2>
+          <p>Select your portal role to get started.</p>
+        </div>
+
+        <div id="authErrorBox" style="display:none; background:#FFE4EC; border:1px solid #E0527B; color:#8F2243; padding:10px 14px; border-radius:12px; font-size:0.83rem; font-weight:600; margin-bottom:16px;"></div>
+
+        <form id="registerForm">
+          <input type="hidden" id="registerRole" value="BUSINESS" />
+
+          <div class="role-selector">
+            <button type="button" class="role-option is-active" data-select-role="BUSINESS">
+              <div style="font-weight:700; font-size:0.86rem; color:#1D1118;">🏢 Business / Studio</div>
+              <div style="font-size:0.74rem; color:#5C434E; margin-top:2px;">Recover cancelled slots</div>
+            </button>
+            <button type="button" class="role-option" data-select-role="CUSTOMER">
+              <div style="font-weight:700; font-size:0.86rem; color:#1D1118;">✨ Client / Member</div>
+              <div style="font-size:0.74rem; color:#5C434E; margin-top:2px;">Join priority waitlists</div>
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label for="registerName">Full Name</label>
+            <input id="registerName" class="form-control" type="text" placeholder="Dr. Meera Nair" required />
+          </div>
+
+          <div class="form-group" id="businessNameGroup">
+            <label for="registerBusinessName">Studio / Clinic Name</label>
+            <input id="registerBusinessName" class="form-control" type="text" placeholder="Lumière Skin & Wellness" />
+          </div>
+
+          <div class="form-group">
+            <label for="registerEmail">Email Address</label>
+            <input id="registerEmail" class="form-control" type="email" placeholder="meera@lumiere.in" required />
+          </div>
+
+          <div class="form-group">
+            <label for="registerPassword">Password</label>
+            <input id="registerPassword" class="form-control" type="password" placeholder="Create a strong password" minlength="6" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%; padding:13px;">
+            Create Account &amp; Enter Portal →
+          </button>
+        </form>
+
+        <div class="auth-footer-link">
+          Already have an account? <a id="registerLoginLink" href="business-login.html">Sign in here</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+  <!-- Firebase App + Auth + Firestore SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-page.js"></script>
+</body>
+</html>

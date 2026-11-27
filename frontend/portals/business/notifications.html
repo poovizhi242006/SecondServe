@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patient Notifications — SecondServe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+</head>
+<body data-page="business-notifications">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../../index.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">↻</span>
+          <span>SecondServe</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Business operations">
+          <span class="sidebar-label">Business Operations</span>
+          <a href="dashboard.html" class="nav-item">Overview &amp; Analytics</a>
+          <a href="schedule.html" class="nav-item">Slots &amp; Recovery Trigger</a>
+          <a href="services.html" class="nav-item">Service Catalog</a>
+          <a href="waitlist.html" class="nav-item">Waiting List &amp; Offers</a>
+          <a href="notifications.html" class="nav-item is-active" aria-current="page">Patient Notifications</a>
+          <a href="revenue.html" class="nav-item">Revenue &amp; Reports</a>
+          <a href="automation.html" class="nav-item">Recovery Rules Studio</a>
+          <a href="subscription.html" class="nav-item">Subscription &amp; Plans</a>
+          <a href="profile.html" class="nav-item">Business Profile</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="sidebarAvatar">DR</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Doctor</strong>
+            <span id="sidebarBizName">Clinic / Studio</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-workspace">
+      <div class="page-header">
+        <div>
+          <h1>Patient Waitlist Notifications</h1>
+          <p>See who joined a waitlist and which service they need. A waitlist request is not a confirmed booking.</p>
+        </div>
+      </div>
+
+      <section class="panel-card business-notifications-panel">
+        <div class="panel-header">
+          <div>
+            <h2>Patient requests</h2>
+            <p>Review a request in Slots &amp; Recovery. Match an open slot or release a new one; the score engine selects the patient and sends the offer. The appointment is confirmed only after the patient accepts.</p>
+          </div>
+          <span class="badge badge-neutral" id="businessNotificationsCount">0 NEW</span>
+        </div>
+        <div id="businessNotificationsList" class="business-notification-list" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/business-dashboard.js"></script>
+</body>
+</html>

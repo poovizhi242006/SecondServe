@@ -1,0 +1,16 @@
+# Compiled Java & Maven artifacts
+target/
+*.jar
+*.war
+*.class
+
+# Environment & Secrets
+.env
+*.env
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

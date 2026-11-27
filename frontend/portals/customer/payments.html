@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payments &amp; Refunds — SecondServe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+  <style>
+    .payments-main { padding-top: 30px; }
+    .payments-hero {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(220px, .8fr);
+      align-items: center;
+      gap: 24px;
+      overflow: hidden;
+      padding: 28px;
+      margin-bottom: 20px;
+      border-radius: 22px;
+      color: #fff;
+      background: radial-gradient(circle at 90% 15%, rgba(244,139,168,.38), transparent 34%), linear-gradient(125deg,#21111b,#4c2035);
+      box-shadow: 0 18px 42px rgba(48,22,36,.18);
+    }
+    .payments-hero h1 { margin: 12px 0 8px; color: #fff; font-size: clamp(1.7rem,3vw,2.4rem); }
+    .payments-hero p { max-width: 560px; margin: 0; color: #f9dce6; line-height: 1.6; }
+    .hero-total { padding: 20px; border: 1px solid rgba(255,255,255,.2); border-radius: 16px; background: rgba(255,255,255,.09); backdrop-filter: blur(8px); }
+    .hero-total span { display: block; color: #f9dce6; font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .hero-total strong { display: block; margin-top: 6px; color: #fff; font-family: var(--font-mono); font-size: 2rem; }
+    .hero-total small { display: block; margin-top: 4px; color: #f9dce6; }
+    .payment-kpis { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; margin-bottom: 24px; }
+    .payment-kpi { padding: 17px 19px; border: 1px solid var(--color-border); border-radius: 15px; background: #fff; box-shadow: var(--shadow-xs); }
+    .payment-kpi span { display: block; color: var(--color-text-muted); font-size: .72rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .payment-kpi strong { display: block; margin-top: 7px; color: var(--color-navy); font-size: 1.45rem; }
+    .payment-kpi small { color: var(--color-text-secondary); }
+    .payment-layout { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(260px,.75fr); gap: 20px; align-items: start; }
+    .payment-list { display: grid; gap: 12px; }
+    .payment-card { padding: 18px; border: 1px solid var(--color-border); border-radius: 16px; background: #fff; box-shadow: var(--shadow-xs); }
+    .payment-card-top { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; }
+    .payment-card h3 { margin: 0 0 5px; font-size: 1rem; }
+    .payment-card p { margin: 0; color: var(--color-text-secondary); font-size: .82rem; line-height: 1.5; }
+    .payment-card-amount { white-space: nowrap; color: var(--color-navy); font-family: var(--font-mono); font-size: 1.15rem; font-weight: 700; }
+    .payment-meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0; }
+    .payment-card-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+    .payment-card-actions .btn { min-height: 38px; }
+    .payment-info {
+      padding: 18px;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      background: linear-gradient(155deg,#fff,#fff7f9);
+    }
+    .payment-info h2 { margin: 0 0 14px; font-size: 1.05rem; }
+    .payment-step { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 12px 0; border-top: 1px solid var(--color-border); }
+    .payment-step-number { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 9px; background: #fbe3eb; color: #932449; font-size: .78rem; font-weight: 800; }
+    .payment-step strong { display: block; font-size: .84rem; }
+    .payment-step p { margin: 4px 0 0; color: var(--color-text-secondary); font-size: .77rem; line-height: 1.5; }
+    .refund-note { padding: 13px; margin-top: 14px; border-radius: 12px; background: #fff2e8; color: #914516; font-size: .79rem; line-height: 1.55; }
+    .filter-row { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 14px; }
+    .filter-button { flex: 0 0 auto; padding: 8px 13px; border: 1px solid var(--color-border); border-radius: 999px; background: #fff; color: var(--color-text-secondary); font-size: .78rem; font-weight: 700; cursor: pointer; }
+    .filter-button[aria-pressed="true"] { border-color: var(--color-navy); background: var(--color-navy); color: #fff; }
+    .payment-empty { padding: 30px 18px; border: 1px dashed var(--color-border); border-radius: 15px; color: var(--color-text-secondary); text-align: center; }
+    .payment-empty strong { display:block; margin-bottom:5px; color:var(--color-navy); }
+    .payment-modal-backdrop { display:none; position:fixed; inset:0; z-index:999; align-items:center; justify-content:center; padding:16px; background:rgba(21,12,17,.62); }
+    .payment-modal-backdrop.is-open { display:flex; }
+    .payment-modal { width:min(100%,540px); max-height:min(92vh,780px); overflow-y:auto; padding:24px; border-radius:18px; background:#fff; box-shadow:var(--shadow-lg); }
+    .payment-modal h2 { margin:10px 0 6px; }
+    .payment-modal p { color:var(--color-text-secondary); font-size:.86rem; line-height:1.55; }
+    .payment-modal-summary { display:grid; gap:10px; padding:14px; margin:15px 0; border-radius:12px; background:var(--color-canvas); }
+    .payment-modal-summary div { display:flex; justify-content:space-between; gap:12px; font-size:.86rem; }
+    .payment-modal-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:16px; }
+    .payment-modal-actions .btn { flex:1; }
+    .checkout-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; margin:18px 0; }
+    .checkout-fields .form-group:last-child { grid-column:1/-1; }
+    .checkout-message { min-height:20px; color:#a33249; font-size:.8rem; }
+    .checkout-trust-note { padding:11px 12px; border-radius:10px; background:#f7f1f5; color:var(--color-text-secondary); font-size:.77rem; line-height:1.5; }
+    @media (max-width: 850px) {
+      .payment-layout { grid-template-columns:1fr; }
+      .payments-hero { grid-template-columns:1fr; }
+      .hero-total { max-width:360px; }
+    }
+    @media (max-width: 560px) {
+      .payments-main { padding-top:20px; }
+      .payments-hero { padding:21px; }
+      .payment-kpis { grid-template-columns:1fr; }
+      .payment-card-top { flex-direction:column; }
+      .payment-card-amount { font-size:1.05rem; }
+      .payment-modal-actions { flex-direction:column-reverse; }
+      .payment-modal-actions .btn { width:100%; }
+      .checkout-fields { grid-template-columns:1fr; }
+      .checkout-fields .form-group:last-child { grid-column:auto; }
+    }
+  </style>
+</head>
+<body data-page="customer-payments">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <a href="../../index.html" class="brand-logo">
+          <span class="brand-mark" aria-hidden="true">↻</span>
+          <span>SecondServe</span>
+        </a>
+        <nav class="sidebar-nav" aria-label="Customer navigation">
+          <span class="sidebar-label">Customer Portal</span>
+          <a href="dashboard.html" class="nav-item">My Hub</a>
+          <a href="explore.html" class="nav-item">Explore Providers</a>
+          <a href="bookings.html" class="nav-item">Bookings &amp; Waitlists</a>
+          <a href="payments.html" class="nav-item is-active" aria-current="page">Payments &amp; Refunds</a>
+          <a href="profile.html" class="nav-item">Profile &amp; Alerts</a>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="sidebarAvatar">CU</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Customer</strong>
+            <span>Customer account</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="main-workspace payments-main">
+      <section class="payments-hero">
+        <div>
+          <span class="badge badge-navy">PATIENT BILLING · RAZORPAY CHECKOUT</span>
+          <h1>Payments, made clear.</h1>
+          <p>Review your treatment, enter your contact details, and pay securely with Razorpay. Download a verified receipt after payment.</p>
+        </div>
+        <div class="hero-total">
+          <span>Payment due</span>
+          <strong id="totalDueAmount">₹0</strong>
+          <small id="dueAppointmentCount">No appointments waiting for payment</small>
+        </div>
+      </section>
+
+      <section class="payment-kpis" aria-label="Payment summary">
+        <article class="payment-kpi"><span>Reported paid</span><strong id="totalPaidAmount">₹0</strong><small>Customer-confirmed, not bank-verified</small></article>
+        <article class="payment-kpi"><span>Refund requested</span><strong id="totalRefundAmount">₹0</strong><small>Awaiting clinic processing</small></article>
+        <article class="payment-kpi"><span>Appointments</span><strong id="totalBookingCount">0</strong><small>Payments and refunds stay linked to bookings</small></article>
+      </section>
+
+      <div class="payment-layout">
+        <section class="panel-card">
+          <div class="panel-header">
+            <div><h2>Appointment transactions</h2><p>Pay upcoming appointments or review a cancelled booking's refund.</p></div>
+          </div>
+          <div class="filter-row" role="group" aria-label="Filter transactions">
+            <button type="button" class="filter-button" data-payment-filter="ALL" aria-pressed="true">All</button>
+            <button type="button" class="filter-button" data-payment-filter="DUE" aria-pressed="false">Payment due</button>
+            <button type="button" class="filter-button" data-payment-filter="PAID" aria-pressed="false">Paid</button>
+            <button type="button" class="filter-button" data-payment-filter="REFUND" aria-pressed="false">Refunds</button>
+          </div>
+          <div id="paymentTransactions" class="payment-list" aria-live="polite"></div>
+        </section>
+
+        <aside class="payment-info">
+          <h2>Your payment, step by step</h2>
+          <div class="payment-step"><span class="payment-step-number">1</span><div><strong>Choose an appointment</strong><p>Each charge is matched to its clinic, service, and booking.</p></div></div>
+          <div class="payment-step"><span class="payment-step-number">2</span><div><strong>Enter patient details</strong><p>Your name, email, and phone are saved with this appointment.</p></div></div>
+          <div class="payment-step"><span class="payment-step-number">3</span><div><strong>Pay securely with Razorpay</strong><p>Payment is verified by the server before the appointment is marked paid.</p></div></div>
+          <div class="payment-step"><span class="payment-step-number">4</span><div><strong>Download your receipt</strong><p>Your treatment, appointment time, amount, and payment reference are included.</p></div></div>
+          <div class="refund-note"><strong>Cancelled appointment?</strong><br />A refund request is recorded here. The clinic must still approve and process the refund.</div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div id="patientPaymentModal" class="payment-modal-backdrop" aria-hidden="true">
+    <section class="payment-modal" role="dialog" aria-modal="true" aria-labelledby="patientPaymentTitle">
+      <span class="badge badge-neutral">SECURE RAZORPAY CHECKOUT</span>
+      <h2 id="patientPaymentTitle">Patient details &amp; treatment</h2>
+      <p>Check your appointment details and enter your contact information before continuing to secure payment.</p>
+      <div class="payment-modal-summary">
+        <div><span>Clinic</span><strong id="payClinicName">—</strong></div>
+        <div><span>Service</span><strong id="payServiceName">—</strong></div>
+        <div><span>Appointment</span><strong id="payAppointmentTime">—</strong></div>
+        <div><strong>Amount</strong><strong id="payAppointmentAmount">₹0</strong></div>
+      </div>
+      <form id="checkoutPatientForm">
+        <div class="checkout-fields">
+          <div class="form-group">
+            <label for="checkoutPatientName">Patient name</label>
+            <input id="checkoutPatientName" class="form-control" type="text" maxlength="120" autocomplete="name" required />
+          </div>
+          <div class="form-group">
+            <label for="checkoutPatientPhone">Phone number</label>
+            <input id="checkoutPatientPhone" class="form-control" type="tel" maxlength="20" autocomplete="tel" required />
+          </div>
+          <div class="form-group">
+            <label for="checkoutPatientEmail">Email address</label>
+            <input id="checkoutPatientEmail" class="form-control" type="email" maxlength="254" autocomplete="email" required />
+          </div>
+        </div>
+        <p id="checkoutMessage" class="checkout-message" role="status" aria-live="polite"></p>
+        <p class="checkout-trust-note">Your payment is processed by Razorpay. SecondServe stores your appointment contact details and verified transaction reference.</p>
+        <div class="payment-modal-actions">
+          <button type="button" id="closePaymentModal" class="btn btn-outline">Cancel</button>
+          <button type="submit" id="startRazorpayCheckout" class="btn btn-primary">Continue to secure payment</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/customer-payments.js"></script>
+</body>
+</html>

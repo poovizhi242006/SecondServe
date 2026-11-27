@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform Admin Console — SecondServe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+  <link rel="stylesheet" href="../../css/admin.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body data-page="admin-dashboard">
+  <div class="top-shell">
+    <!-- Dark Navy Command Header -->
+    <header class="portal-topbar portal-topbar-dark">
+      <div class="topbar-inner">
+        <a href="../../index.html" class="brand-logo">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+          </span>
+          <span>SecondServe <span class="badge badge-lime" style="margin-left:6px;">ADMIN</span></span>
+        </a>
+
+        <nav class="topbar-nav">
+          <a href="dashboard.html" class="topbar-link is-active">Command Center</a>
+          <a href="businesses.html" class="topbar-link">Business Verification</a>
+          <a href="users.html" class="topbar-link">Customer Directory</a>
+          <a href="reports.html" class="topbar-link">Audit &amp; Disputes</a>
+        </nav>
+
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button type="button" class="btn btn-outline-light btn-sm" id="resetDemoStateBtn">Reset Demo Data</button>
+          <button type="button" class="btn btn-coral btn-sm" id="logoutBtn">Sign Out</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="topbar-workspace">
+      <div class="page-header admin-page-heading">
+        <div>
+          <span class="admin-eyebrow">SECONDServe · OPERATIONS INTELLIGENCE</span>
+          <h1>Platform command center</h1>
+          <p>One live view across providers, patients, appointments, subscriptions, and service health.</p>
+        </div>
+        <div class="admin-heading-actions">
+          <span class="admin-live-pill"><span></span> LIVE PLATFORM DATA</span>
+          <span class="badge badge-navy mono-num" id="adminUserName">Administrator</span>
+        </div>
+      </div>
+
+      <section class="admin-kpi-grid" aria-label="Platform health">
+        <article class="admin-kpi"><span>BUSINESS NETWORK</span><strong id="kpiTotalBusinesses">0</strong><small>All registered providers</small></article>
+        <article class="admin-kpi"><span>PATIENT ACCOUNTS</span><strong id="kpiTotalCustomers">0</strong><small>All registered customers</small></article>
+        <article class="admin-kpi"><span>CONFIRMED BOOKINGS</span><strong id="kpiConfirmedBookings">0</strong><small>Across every provider</small></article>
+        <article class="admin-kpi admin-kpi-accent"><span>SLOT RECOVERY RATE</span><strong id="kpiRecoveryRate">0%</strong><small><span id="kpiPlatformRecovered">0</span> slots recovered</small></article>
+        <article class="admin-kpi"><span>REPORTED SUBSCRIPTION INCOME</span><strong id="kpiPlatformRevenue">₹0</strong><small>Customer-confirmed, not bank-verified</small></article>
+        <article class="admin-kpi admin-kpi-alert"><span>REFUND REQUESTS</span><strong id="kpiRefundRequests">0</strong><small>Awaiting provider processing</small></article>
+      </section>
+
+      <section class="admin-finance-section" aria-labelledby="profitLossTitle">
+        <div class="admin-section-heading">
+          <div>
+            <span class="admin-eyebrow">FINANCE PULSE · SUBSCRIPTION LEDGER</span>
+            <h2 id="profitLossTitle">Profit &amp; loss observatory</h2>
+            <p>Platform subscription receipts minus operating costs you record here.</p>
+          </div>
+          <label class="admin-range-label" for="adminFinancialRange">PERIOD
+            <select id="adminFinancialRange">
+              <option value="3">Last 3 months</option>
+              <option value="6" selected>Last 6 months</option>
+              <option value="12">Last 12 months</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="admin-finance-grid">
+          <div class="finance-chart-card">
+            <div class="finance-metrics">
+              <div><span id="financeIncomeLabel">REPORTED INCOME</span><strong id="financeIncome">₹0</strong></div>
+              <div><span id="financeCostsLabel">RECORDED COSTS</span><strong id="financeCosts">₹0</strong></div>
+              <div class="finance-net"><span>NET RESULT</span><strong id="financeNet">₹0</strong><small id="financeNetLabel">Break-even</small></div>
+            </div>
+            <p id="financePreviewNotice" class="finance-preview-notice" hidden>Illustrative sample data only — not actual platform revenue or costs.</p>
+            <div class="finance-chart-heading">
+              <div><strong>Monthly cashflow</strong><span>Income, operating costs and net result</span></div>
+              <span class="finance-chart-unit">INR · MONTHLY</span>
+            </div>
+            <div class="finance-chart-wrap"><canvas id="platformProfitLossChart" aria-label="Monthly subscription income, costs and net result"></canvas></div>
+            <p id="financeDisclaimer" class="finance-disclaimer">Only customer-confirmed subscription records are counted as income; payment verification and tax accounting are not provided by this demo.</p>
+          </div>
+
+          <aside class="cost-desk">
+            <span class="admin-eyebrow">COST CONTROL</span>
+            <h3>Record an operating cost</h3>
+            <p>Log a real platform expense to make the net result meaningful.</p>
+            <form id="adminExpenseForm">
+              <label for="expenseDescription">Expense description</label>
+              <input id="expenseDescription" type="text" maxlength="80" placeholder="Hosting, support, tools…" required />
+              <div class="expense-input-row">
+                <div><label for="expenseAmount">Amount (₹)</label><input id="expenseAmount" type="number" min="1" step="0.01" required /></div>
+                <div><label for="expenseDate">Date</label><input id="expenseDate" type="date" required /></div>
+              </div>
+              <button type="submit" class="btn btn-lime">Add expense</button>
+            </form>
+            <div class="cost-desk-divider"></div>
+            <div class="cost-desk-list-heading"><strong>Latest expenses</strong><span id="expenseRecordCount">0</span></div>
+            <div id="adminExpenseList" class="expense-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="admin-secondary-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div><h2>Provider mix</h2><p>Live business registrations by service sector.</p></div>
+            <span class="badge badge-neutral">NETWORK</span>
+          </div>
+          <div class="chart-wrapper admin-sector-chart">
+            <canvas id="sectorDistributionChart"></canvas>
+            <p id="sectorChartEmpty" class="admin-chart-empty" hidden>No provider sectors to chart yet.</p>
+          </div>
+        </div>
+
+        <section class="panel-card">
+          <div class="panel-header">
+            <div><h2>Live activity stream</h2><p>Recent changes from connected customer and business workflows.</p></div>
+            <span class="admin-live-pill"><span></span> SYNCED</span>
+          </div>
+          <div id="adminActivityFeed" class="admin-activity-feed"></div>
+        </section>
+      </section>
+
+      <section class="panel-card">
+        <div class="panel-header">
+          <div><h2>Business verification queue</h2><p>Review providers before they appear as trusted partners.</p></div>
+          <a href="businesses.html" class="btn btn-outline btn-sm">View All Businesses</a>
+        </div>
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Business name</th><th>Category</th><th>License / Reg ID</th><th>Status</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="adminPendingBizBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="../../js/config.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
+  <script src="../../js/admin-dashboard.js"></script>
+</body>
+</html>

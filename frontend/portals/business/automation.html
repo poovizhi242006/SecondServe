@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recovery Automation Studio — SecondServe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../css/variables.css" />
+  <link rel="stylesheet" href="../../css/reset.css" />
+  <link rel="stylesheet" href="../../css/components.css" />
+  <link rel="stylesheet" href="../../css/dashboard.css" />
+  <style>
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .rule-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.5rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rule-card.locked {
+      background: #f8fafc;
+      border-style: dashed;
+    }
+    .pro-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #fef2f2;
+      color: #be123c;
+      border: 1px solid #fecdd3;
+      margin-bottom: 0.6rem;
+    }
+    .pro-pill.unlocked {
+      background: #ecfdf5;
+      color: #047857;
+      border-color: #a7f3d0;
+    }
+    .mode-options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin-top: 1rem;
+    }
+    .mode-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.65rem;
+      padding: 0.75rem;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #fff;
+    }
+    .mode-option input { margin-top: 3px; }
+    .range-wrap {
+      margin-top: 1rem;
+    }
+    .range-wrap input[type="range"] {
+      width: 100%;
+      accent-color: #e11d48;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem;
+      background: #f8fafc;
+      border-radius: 10px;
+      margin-top: 1rem;
+    }
+    .sim-banner {
+      background: #1e1118;
+      color: #fff;
+      border-radius: 14px;
+      padding: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body data-page="business-automation">
+  <div class="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar">
+      <div>
+        <a href="../../index.html" class="brand-logo">
+          <span class="brand-mark">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+          </span>
+          <span>SecondServe</span>
+        </a>
+
+        <nav class="sidebar-nav">
+          <span class="sidebar-label">Business Operations</span>
+          <a href="dashboard.html" class="nav-item">Overview &amp; Analytics</a>
+          <a href="schedule.html" class="nav-item">Slots &amp; Recovery Trigger</a>
+          <a href="services.html" class="nav-item">Service Catalog</a>
+          <a href="waitlist.html" class="nav-item">Waiting List &amp; Offers</a>
+          <a href="notifications.html" class="nav-item">Patient Notifications</a>
+          <a href="automation.html" class="nav-item is-active">Recovery Rules Studio</a>
+          <a href="subscription.html" class="nav-item">Subscription &amp; Plans</a>
+          <a href="profile.html" class="nav-item">Business Profile</a>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar" id="sidebarAvatar">DR</div>
+          <div class="user-meta">
+            <strong id="sidebarUserName">Dr. Arvind Rao</strong>
+            <span id="sidebarBizName">Dr. Rao Dental Studio</span>
+          </div>
+        </div>
+        <button type="button" class="btn-logout" id="logoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace">
+      <div class="page-header">
+        <div>
+          <h1>Recovery Rules &amp; Smart Incentives Studio</h1>
+          <p>Configure automated offer dispatch velocity, last-minute rescue discounts, and urgency overrides.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <span id="autoPlanBadge" class="badge badge-lime">PLAN: STARTER</span>
+          <button type="button" id="saveRulesBtn" class="btn btn-primary btn-sm">Save Automation Rules</button>
+        </div>
+      </div>
+
+      <!-- 3 Smart Rule Cards -->
+      <section class="rules-grid">
+        <!-- Rule 1: Offer Dispatch Mode -->
+        <div class="rule-card" id="cardDispatch">
+          <div>
+            <span id="pillDispatch" class="pro-pill">PRO FLASH-BLAST AVAILABLE</span>
+            <h3 style="margin:0 0 0.35rem;">1. Offer Dispatch Concurrency</h3>
+            <p style="font-size:0.88rem;color:#475569;margin:0;">
+              Choose whether cancelled slots cascade one patient at a time or broadcast simultaneously.
+            </p>
+            <div class="mode-options">
+              <label class="mode-option">
+                <input type="radio" name="dispatchMode" value="SEQUENTIAL" checked />
+                <div>
+                  <strong>Sequential Cascade (1-by-1)</strong>
+                  <div style="font-size:0.8rem;color:#64748b;">15-min hold per candidate • Included in Starter</div>
+                </div>
+              </label>
+              <label class="mode-option" id="flashOptionLabel">
+                <input type="radio" name="dispatchMode" value="FLASH_BLAST" id="flashRadio" />
+                <div>
+                  <strong>Pro Flash-Blast (Top 3 Simultaneous)</strong>
+                  <div style="font-size:0.8rem;color:#64748b;">First patient to accept claims slot • Requires Growth Pro</div>
+                </div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rule 2: Last-Minute Rescue Discount -->
+        <div class="rule-card" id="cardDiscount">
+          <div>
+            <span id="pillDiscount" class="pro-pill">GROWTH PRO FEATURE</span>
+            <h3 style="margin:0 0 0.35rem;">2. Last-Minute Rescue Discount</h3>
+            <p style="font-size:0.88rem;color:#475569;margin:0;">
+              Automatically apply a fee discount when a cancellation occurs under <strong>2 hours</strong> before slot time.
+            </p>
+            <div class="range-wrap">
+              <div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;">
+                <span>Auto-Incentive Discount:</span>
+                <span id="discountValueText" style="color:#e11d48;font-family:'JetBrains Mono',monospace;">0% OFF</span>
+              </div>
+              <input type="range" id="discountSlider" min="0" max="20" step="5" value="0" />
+              <div style="display:flex;justify-content:space-between;font-size:0.75rem;color:#64748b;margin-top:4px;">
+                <span>0% (Full Fee)</span>
+                <span>10%</span>
+                <span>15%</span>
+                <span>20% Max</span>
+              </div>
+            </div>
+          </div>
+          <div id="discountLockNote" style="font-size:0.8rem;color:#be123c;margin-top:1rem;">
+            🔒 Locked on Starter. <a href="subscription.html" style="font-weight:700;color:#be123c;">Upgrade to Growth Pro</a> to enable auto-discounts.
+          </div>
+        </div>
+
+        <!-- Rule 3: VIP / Urgent Case Override -->
+        <div class="rule-card" id="cardUrgency">
+          <div>
+            <span id="pillUrgency" class="pro-pill">ENTERPRISE / PRO RULE</span>
+            <h3 style="margin:0 0 0.35rem;">3. Urgent Case Queue Override</h3>
+            <p style="font-size:0.88rem;color:#475569;margin:0;">
+              Boost patients marked with acute pain or urgent clinical notes to the top of the matching queue.
+            </p>
+            <div class="toggle-row">
+              <div>
+                <strong>Enable Urgency Priority Boost</strong>
+                <div style="font-size:0.78rem;color:#64748b;">Adds +20% match score to urgent cases</div>
+              </div>
+              <input type="checkbox" id="urgencyToggle" style="width:20px;height:20px;accent-color:#10b981;" />
+            </div>
+          </div>
+          <div id="urgencyLockNote" style="font-size:0.8rem;color:#be123c;margin-top:1rem;">
+            🔒 Locked on Starter. <a href="subscription.html" style="font-weight:700;color:#be123c;">Upgrade to Pro or Enterprise</a> to unlock.
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Rule Simulation Preview -->
+      <section class="sim-banner">
+        <div>
+          <div style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.06em;color:#fda4af;">
+            LIVE ENGINE SIMULATION (SAMPLE ₹1,500 CANCELLED SLOT)
+          </div>
+          <h3 id="simSummaryTitle" style="margin:6px 0 4px;color:#fff;font-size:1.1rem;">
+            Sequential Dispatch • ₹1,500 Offer Price • Standard Queue Order
+          </h3>
+          <p id="simSummaryDesc" style="margin:0;font-size:0.86rem;opacity:0.85;">
+            When a booking cancels, the #1 matched patient receives an exclusive 15-minute claim window.
+          </p>
+        </div>
+        <div id="saveToast" style="font-family:'JetBrains Mono',monospace;font-size:0.82rem;color:#6ee7b7;">
+          ● ENGINE ARMED
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Firebase Compat SDKs + Config -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script src="../../js/config.js"></script>
+  <script src="../../js/ui.js"></script>
+  <script src="../../js/api.js"></script>
+  <script src="../../js/auth.js"></script>
+
+  <script>
+    const plan = localStorage.getItem('secondserve_business_plan') || 'STARTER';
+    const isPaid = plan === 'PRO' || plan === 'ENTERPRISE';
+
+    const flashRadio = document.getElementById('flashRadio');
+    const discountSlider = document.getElementById('discountSlider');
+    const discountText = document.getElementById('discountValueText');
+    const urgencyToggle = document.getElementById('urgencyToggle');
+
+    function updateSimulationPreview() {
+      const mode = document.querySelector('input[name="dispatchMode"]:checked').value;
+      const discount = parseInt(discountSlider.value, 10) || 0;
+      const urgentOn = urgencyToggle.checked;
+      const finalPrice = Math.round(1500 * (1 - discount / 100));
+
+      discountText.textContent = `${discount}% OFF`;
+
+      const modeLabel = mode === 'FLASH_BLAST' ? 'Flash-Blast (Top 3 Simultaneous)' : 'Sequential Cascade (1-by-1)';
+      const urgentLabel = urgentOn ? 'Urgency Override ON (+20% Score)' : 'Standard FIFO + Match Score';
+
+      document.getElementById('simSummaryTitle').textContent =
+        `${modeLabel} • ₹${finalPrice.toLocaleString('en-IN')} Offer Price • ${urgentLabel}`;
+
+      document.getElementById('simSummaryDesc').textContent =
+        mode === 'FLASH_BLAST'
+          ? `Top 3 patients receive instant alerts simultaneously; first to confirm locks the slot at ₹${finalPrice}.`
+          : `Top #1 patient gets a 15-minute window to claim the slot at ₹${finalPrice} before cascading.`;
+    }
+
+    function applyPlanGating() {
+      const badge = document.getElementById('autoPlanBadge');
+      badge.textContent = plan === 'STARTER' ? 'PLAN: STARTER (LOCKED)' : `PLAN: ${plan} ★ UNLOCKED`;
+
+      if (isPaid) {
+        document.getElementById('pillDispatch').textContent = '✓ UNLOCKED BY ' + plan;
+        document.getElementById('pillDispatch').classList.add('unlocked');
+        document.getElementById('pillDiscount').textContent = '✓ UNLOCKED BY ' + plan;
+        document.getElementById('pillDiscount').classList.add('unlocked');
+        document.getElementById('pillUrgency').textContent = '✓ UNLOCKED BY ' + plan;
+        document.getElementById('pillUrgency').classList.add('unlocked');
+
+        document.getElementById('discountLockNote').style.display = 'none';
+        document.getElementById('urgencyLockNote').style.display = 'none';
+      } else {
+        flashRadio.disabled = true;
+        discountSlider.disabled = true;
+        urgencyToggle.disabled = true;
+        document.getElementById('cardDiscount').classList.add('locked');
+        document.getElementById('cardUrgency').classList.add('locked');
+      }
+    }
+
+    function loadSavedRules() {
+      const saved = JSON.parse(localStorage.getItem('secondserve_automation_rules') || '{}');
+      if (isPaid && saved.dispatchMode === 'FLASH_BLAST') {
+        flashRadio.checked = true;
+      }
+      if (isPaid && typeof saved.discount === 'number') {
+        discountSlider.value = saved.discount;
+      }
+      if (isPaid && saved.urgencyOverride) {
+        urgencyToggle.checked = true;
+      }
+      updateSimulationPreview();
+    }
+
+    document.querySelectorAll('input[name="dispatchMode"]').forEach(r =>
+      r.addEventListener('change', updateSimulationPreview)
+    );
+    discountSlider.addEventListener('input', updateSimulationPreview);
+    urgencyToggle.addEventListener('change', updateSimulationPreview);
+
+    document.getElementById('saveRulesBtn').addEventListener('click', () => {
+      const rules = {
+        dispatchMode: document.querySelector('input[name="dispatchMode"]:checked').value,
+        discount: parseInt(discountSlider.value, 10) || 0,
+        urgencyOverride: urgencyToggle.checked,
+        updatedAt: new Date().toISOString()
+      };
+      localStorage.setItem('secondserve_automation_rules', JSON.stringify(rules));
+      const toast = document.getElementById('saveToast');
+      toast.textContent = '✓ RULES SAVED & SYNCED';
+      setTimeout(() => { toast.textContent = '● ENGINE ARMED'; }, 2500);
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      applyPlanGating();
+      loadSavedRules();
+    });
+  </script>
+</body>
+</html>
